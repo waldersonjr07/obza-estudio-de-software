@@ -467,17 +467,17 @@ export function EngineeringSection() {
         </div>
       </section>
 
-      {/* Bloco 4: O que construímos (Scroll Lock Pin em Mobile 320vh e Desktop 380vh) */}
+      {/* Bloco 4: O que construímos (Scroll Lock Pin em Mobile e Desktop) */}
       <section
         id="especialidades"
         ref={trackRef}
         className="relative h-[320vh] lg:h-[380vh]"
       >
-        <div className="sticky top-0 h-[100dvh] flex flex-col justify-center overflow-hidden pt-20 pb-6 lg:py-0">
+        <div className="sticky top-0 min-h-[100svh] flex flex-col justify-center pt-14 pb-12 sm:pt-16 sm:pb-10 lg:py-0">
           <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
             {/* Cabeçalho compacto no topo apenas no mobile (< lg) */}
-            <div className="flex lg:hidden items-baseline justify-between gap-4 mb-3.5 sm:mb-5">
-              <h2 className="font-display font-semibold text-2xl sm:text-[1.75rem] leading-[1.05] tracking-[-0.02em] text-[#F4F4F5]">
+            <div className="flex lg:hidden items-baseline justify-between gap-4 mb-2 sm:mb-3">
+              <h2 className="font-display font-semibold text-xl sm:text-2xl leading-[1.05] tracking-[-0.02em] text-[#F4F4F5]">
                 O que construímos.
               </h2>
               <span className="text-xs tabular-nums text-[#8A8F98]">
@@ -485,10 +485,10 @@ export function EngineeringSection() {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-16 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 lg:gap-16 items-center">
               {/* Painel estruturado à direita (meio no mobile) com linguagem clara de negócio */}
               <div className="order-1 lg:order-2 lg:col-span-6 w-full">
-                <div className="bg-[#0F1012]/60 p-4 sm:p-6 lg:p-8 overflow-clip">
+                <div className="bg-[#0F1012]/60 p-3.5 sm:p-5 lg:p-8">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={activeSpecialty.id}
@@ -496,18 +496,18 @@ export function EngineeringSection() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={UI_TRANSITION}
-                      className="flex flex-col gap-3.5 sm:gap-5 lg:gap-6"
+                      className="flex flex-col gap-2.5 sm:gap-4 lg:gap-6"
                     >
-                      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 sm:pb-4 border-b border-white/5">
-                        <span className="font-display text-base sm:text-lg lg:text-xl font-semibold tracking-[-0.02em] text-[#F4F4F5]">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 sm:pb-3 border-b border-white/5">
+                        <span className="font-display text-sm sm:text-base lg:text-xl font-semibold tracking-[-0.02em] text-[#F4F4F5]">
                           {activeSpecialty.fragmentHeader}
                         </span>
-                        <span className="text-[11px] sm:text-xs text-[#8A8F98]">
+                        <span className="text-[10px] sm:text-xs text-[#8A8F98]">
                           {activeSpecialty.fragmentTag}
                         </span>
                       </div>
 
-                      <p className="text-[13px] sm:text-sm lg:text-[15px] leading-[1.52] text-[#8A8F98] max-w-[56ch]">
+                      <p className="text-xs sm:text-sm lg:text-[15px] leading-[1.48] text-[#8A8F98] max-w-[56ch]">
                         {activeSpecialty.summary}
                       </p>
 
@@ -515,12 +515,12 @@ export function EngineeringSection() {
                         {activeSpecialty.rows.map((row) => (
                           <div
                             key={row.label}
-                            className="border-b border-white/5 py-2.5 sm:py-3.5 lg:py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-6"
+                            className="border-b border-white/5 py-1.5 sm:py-2.5 lg:py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5 sm:gap-6"
                           >
-                            <span className="text-[11px] sm:text-xs font-medium text-[#8A8F98]/85 shrink-0">
+                            <span className="text-[10px] sm:text-xs font-medium text-[#8A8F98]/85 shrink-0">
                               {row.label}
                             </span>
-                            <span className="inline-flex items-baseline gap-2 text-xs sm:text-sm text-[#F4F4F5] sm:text-right leading-[1.42]">
+                            <span className="inline-flex items-baseline gap-2 text-[11px] sm:text-sm text-[#F4F4F5] sm:text-right leading-[1.38]">
                               {row.highlight ? (
                                 <span
                                   className="h-1.5 w-1.5 shrink-0 self-center rounded-full bg-[#22C55E]"
@@ -569,7 +569,7 @@ export function EngineeringSection() {
                   <div
                     role="tablist"
                     aria-label="Especialidades da Obza"
-                    className="flex flex-col gap-1 sm:gap-1.5 lg:gap-2 w-full"
+                    className="flex flex-col gap-0.5 sm:gap-1 lg:gap-2 w-full"
                   >
                     {SPECIALTIES.map((item, index) => {
                       const isActive = index === activeIndex;
@@ -581,24 +581,24 @@ export function EngineeringSection() {
                           role="tab"
                           aria-selected={isActive}
                           onClick={() => handleSelectSpecialty(index)}
-                          className="group relative w-full text-left py-1.5 sm:py-2 lg:py-2.5 pl-4 lg:pl-0 flex items-baseline gap-3.5 lg:gap-4 active:scale-[0.99] transition-tactile cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                          className="group relative w-full text-left py-1 sm:py-1.5 lg:py-2.5 pl-3.5 lg:pl-0 flex items-baseline gap-2.5 sm:gap-3.5 lg:gap-4 active:scale-[0.99] transition-tactile cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
                         >
                           {/* Indicador vertical fluido no mobile acompanhando o item ativo */}
                           <span
                             aria-hidden="true"
-                            className="lg:hidden absolute left-0 top-1.5 bottom-1.5 w-[2px] bg-[#181A1E]"
+                            className="lg:hidden absolute left-0 top-1 bottom-1 w-[2px] bg-[#181A1E]"
                           />
                           {isActive ? (
                             <motion.span
                               layoutId="mobile-specialty-indicator"
                               transition={{ duration: 0.35, ease: OBZA_EASE }}
                               aria-hidden="true"
-                              className="lg:hidden absolute left-0 top-1.5 bottom-1.5 w-[2px] bg-[#F4F4F5]"
+                              className="lg:hidden absolute left-0 top-1 bottom-1 w-[2px] bg-[#F4F4F5]"
                             />
                           ) : null}
 
                           <span
-                            className={`text-xs sm:text-sm tabular-nums transition-measured ${
+                            className={`text-[11px] sm:text-xs tabular-nums transition-measured ${
                               isActive
                                 ? "text-[#F4F4F5]"
                                 : "text-[#2A2D34] group-hover:text-[#8A8F98]"
@@ -607,7 +607,7 @@ export function EngineeringSection() {
                             {item.code}
                           </span>
                           <span
-                            className={`font-display text-lg sm:text-xl lg:text-[clamp(1.35rem,2.6vw,2rem)] font-semibold leading-[1.1] tracking-[-0.02em] transition-measured ${
+                            className={`font-display text-base sm:text-lg lg:text-[clamp(1.35rem,2.6vw,2rem)] font-semibold leading-[1.1] tracking-[-0.02em] transition-measured ${
                               isActive
                                 ? "text-[#F4F4F5] opacity-100"
                                 : "text-[#2A2D34] opacity-80 group-hover:text-[#8A8F98]"
