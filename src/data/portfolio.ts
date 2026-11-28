@@ -88,7 +88,7 @@ export const PORTFOLIO_CATALOG: PortfolioCatalog = {
       caption:
         "Navegação completa pelo ERP web da Planeta Motores com gestão operacional em tempo real.",
       aspect: "16/9",
-      browserUrl: "app.planetamotores.com.br",
+      browserUrl: "",
     },
     mobileScreens: [
       {
@@ -135,7 +135,7 @@ export const PORTFOLIO_CATALOG: PortfolioCatalog = {
       caption:
         "Versão desktop da landing page com apresentação do método e chamada para agendamento.",
       aspect: "16/9",
-      browserUrl: "eroskaye.com.br",
+      browserUrl: "teamek.vercel.app",
     },
     siteMobile: {
       src: "/TeamEK_portfolio/ek_lp_mobile.mp4",

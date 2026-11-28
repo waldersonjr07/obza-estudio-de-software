@@ -872,17 +872,12 @@ export function PortfolioSection() {
                             </div>
                           </div>
 
-                          <div className="md:col-span-6 flex flex-col gap-3 md:pr-4">
-                            <span className="text-[11px] uppercase tracking-[0.14em] text-[#8A8F98]">
-                              Etapa 01 · Triagem no celular
-                            </span>
+                          <div className="md:col-span-6 flex flex-col gap-2.5 md:pr-4">
                             <h4 className="font-display text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[#F4F4F5]">
-                              Questionário guiado sem abandono.
+                              Triagem no celular
                             </h4>
                             <p className="text-sm leading-[1.55] text-[#8A8F98]">
-                              O paciente responde hábitos, rotina e objetivos
-                              direto pelo celular em etapas curtas, chegando à
-                              consulta com o histórico clínico pronto.
+                              O paciente responde ao questionário de pré-anamnese direto pelo smartphone antes da consulta.
                             </p>
                           </div>
                         </motion.div>
@@ -893,35 +888,41 @@ export function PortfolioSection() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -8 }}
                           transition={{ duration: 0.24, ease: OBZA_EASE }}
-                          className="flex flex-col items-center gap-3 py-1"
+                          className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center py-1"
                         >
-                          <DocumentFrame
-                            title="Nova Pré-Anamnese Recebida"
-                            sender="automacao@eroskaye.com.br"
-                            label={erosKaye.emailSheet.label}
-                            className="w-full max-w-[420px]"
-                            onExpand={() =>
-                              setLightboxItem({
-                                projectTitle: erosKaye.title,
-                                title: erosKaye.emailSheet.label,
-                                caption: erosKaye.emailSheet.caption,
-                                src: erosKaye.emailSheet.src,
-                                kind: "image",
-                              })
-                            }
-                          >
-                            <img
-                              src={erosKaye.emailSheet.src}
-                              alt="Ficha automática de pré-anamnese recebida no e-mail do nutricionista"
-                              loading="lazy"
-                              draggable={false}
-                              className="block w-full h-auto"
-                            />
-                          </DocumentFrame>
+                          <div className="md:col-span-6 flex justify-center">
+                            <DocumentFrame
+                              title="Ficha de Avaliação"
+                              label={erosKaye.emailSheet.label}
+                              className="w-full max-w-[360px] sm:max-w-[380px]"
+                              onExpand={() =>
+                                setLightboxItem({
+                                  projectTitle: erosKaye.title,
+                                  title: erosKaye.emailSheet.label,
+                                  caption: erosKaye.emailSheet.caption,
+                                  src: erosKaye.emailSheet.src,
+                                  kind: "image",
+                                })
+                              }
+                            >
+                              <img
+                                src={erosKaye.emailSheet.src}
+                                alt="Ficha de avaliação recebida no e-mail do nutricionista"
+                                loading="lazy"
+                                draggable={false}
+                                className="block w-full h-auto"
+                              />
+                            </DocumentFrame>
+                          </div>
 
-                          <p className="text-xs text-[#8A8F98] text-center max-w-[48ch]">
-                            {erosKaye.emailSheet.caption}
-                          </p>
+                          <div className="md:col-span-6 flex flex-col gap-2.5 md:pr-4">
+                            <h4 className="font-display text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[#F4F4F5]">
+                              Ficha completa no e-mail
+                            </h4>
+                            <p className="text-sm leading-[1.55] text-[#8A8F98]">
+                              O nutricionista recebe uma ficha personalizada no e-mail com todas as respostas da anamnese organizadas para o atendimento.
+                            </p>
+                          </div>
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -1046,87 +1047,87 @@ export function PortfolioSection() {
                       </div>
                     </div>
 
-                    {/* Mobile: 1 smartphone por vez conforme aba ativa */}
-                    <div className="md:hidden">
-                      <AnimatePresence mode="wait">
-                        {eventosMobileTab === "convite" ? (
-                          <motion.div
-                            key="eventos-convite-mobile"
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.24, ease: OBZA_EASE }}
-                            className="flex flex-col items-center gap-3"
-                          >
-                            <div className="w-full max-w-[255px]">
-                              <SmartphoneMockup
-                                aspect="9/19.5"
-                                label={obzaEventos.invite.label}
-                                onExpand={() =>
-                                  setLightboxItem({
-                                    projectTitle: obzaEventos.title,
-                                    title: obzaEventos.invite.label,
-                                    caption: obzaEventos.invite.caption,
-                                    src: obzaEventos.invite.src,
-                                    kind: "video",
-                                  })
+                    {/* Mobile: 1 smartphone por vez com DOM persistente para transicao instantanea sem tela preta */}
+                    <div className="md:hidden relative min-h-[520px]">
+                      {/* View 1: Convite */}
+                      <div
+                        className={`transition-opacity duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          eventosMobileTab === "convite"
+                            ? "opacity-100 pointer-events-auto relative z-10"
+                            : "opacity-0 pointer-events-none absolute inset-0 z-0 invisible"
+                        }`}
+                      >
+                        <div className="flex flex-col items-center gap-3">
+                          <div className="w-full max-w-[255px]">
+                            <SmartphoneMockup
+                              aspect="9/19.5"
+                              label={obzaEventos.invite.label}
+                              onExpand={() =>
+                                setLightboxItem({
+                                  projectTitle: obzaEventos.title,
+                                  title: obzaEventos.invite.label,
+                                  caption: obzaEventos.invite.caption,
+                                  src: obzaEventos.invite.src,
+                                  kind: "video",
+                                })
+                              }
+                            >
+                              <SmartVideo
+                                src={obzaEventos.invite.src}
+                                active={
+                                  activeSlide === 2 &&
+                                  eventosMobileTab === "convite" &&
+                                  !lightboxItem
                                 }
-                              >
-                                <SmartVideo
-                                  src={obzaEventos.invite.src}
-                                  active={
-                                    activeSlide === 2 &&
-                                    eventosMobileTab === "convite" &&
-                                    !lightboxItem
-                                  }
-                                  ariaLabel="Vídeo do convite digital interativo Obza Eventos"
-                                />
-                              </SmartphoneMockup>
-                            </div>
-                            <p className="text-xs text-[#8A8F98] text-center max-w-[34ch]">
-                              {obzaEventos.invite.caption}
-                            </p>
-                          </motion.div>
-                        ) : (
-                          <motion.div
-                            key="eventos-portaria-mobile"
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.24, ease: OBZA_EASE }}
-                            className="flex flex-col items-center gap-3"
-                          >
-                            <div className="w-full max-w-[255px]">
-                              <SmartphoneMockup
-                                aspect="9/19.5"
-                                label={obzaEventos.checkinPanel.label}
-                                onExpand={() =>
-                                  setLightboxItem({
-                                    projectTitle: obzaEventos.title,
-                                    title: obzaEventos.checkinPanel.label,
-                                    caption: obzaEventos.checkinPanel.caption,
-                                    src: obzaEventos.checkinPanel.src,
-                                    kind: "video",
-                                  })
+                                ariaLabel="Vídeo do convite digital interativo Obza Eventos"
+                              />
+                            </SmartphoneMockup>
+                          </div>
+                          <p className="text-xs text-[#8A8F98] text-center max-w-[34ch]">
+                            {obzaEventos.invite.caption}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* View 2: Portaria */}
+                      <div
+                        className={`transition-opacity duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          eventosMobileTab === "portaria"
+                            ? "opacity-100 pointer-events-auto relative z-10"
+                            : "opacity-0 pointer-events-none absolute inset-0 z-0 invisible"
+                        }`}
+                      >
+                        <div className="flex flex-col items-center gap-3">
+                          <div className="w-full max-w-[255px]">
+                            <SmartphoneMockup
+                              aspect="9/19.5"
+                              label={obzaEventos.checkinPanel.label}
+                              onExpand={() =>
+                                setLightboxItem({
+                                  projectTitle: obzaEventos.title,
+                                  title: obzaEventos.checkinPanel.label,
+                                  caption: obzaEventos.checkinPanel.caption,
+                                  src: obzaEventos.checkinPanel.src,
+                                  kind: "video",
+                                })
+                              }
+                            >
+                              <SmartVideo
+                                src={obzaEventos.checkinPanel.src}
+                                active={
+                                  activeSlide === 2 &&
+                                  eventosMobileTab === "portaria" &&
+                                  !lightboxItem
                                 }
-                              >
-                                <SmartVideo
-                                  src={obzaEventos.checkinPanel.src}
-                                  active={
-                                    activeSlide === 2 &&
-                                    eventosMobileTab === "portaria" &&
-                                    !lightboxItem
-                                  }
-                                  ariaLabel="Vídeo do painel de portaria ao vivo Obza Eventos"
-                                />
-                              </SmartphoneMockup>
-                            </div>
-                            <p className="text-xs text-[#8A8F98] text-center max-w-[34ch]">
-                              {obzaEventos.checkinPanel.caption}
-                            </p>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+                                ariaLabel="Vídeo do painel de portaria ao vivo Obza Eventos"
+                              />
+                            </SmartphoneMockup>
+                          </div>
+                          <p className="text-xs text-[#8A8F98] text-center max-w-[34ch]">
+                            {obzaEventos.checkinPanel.caption}
+                          </p>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>

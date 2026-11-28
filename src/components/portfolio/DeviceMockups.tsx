@@ -24,7 +24,7 @@ function ExpandIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
 }
 
 interface DesktopBrowserMockupProps {
-  url: string;
+  url?: string;
   label: string;
   onExpand: () => void;
   children: ReactNode;
@@ -38,6 +38,13 @@ export function DesktopBrowserMockup({
   children,
   className = "",
 }: DesktopBrowserMockupProps) {
+  const isExternalLink = Boolean(url && (url.startsWith("http") || url.includes(".")));
+  const href = isExternalLink
+    ? url?.startsWith("http")
+      ? url
+      : `https://${url}`
+    : undefined;
+
   return (
     <div
       className={`group/frame relative overflow-hidden rounded-[12px] bg-[#0F1012] ring-1 ring-white/[0.09] ${className}`}
@@ -51,9 +58,38 @@ export function DesktopBrowserMockup({
         </div>
 
         <div className="min-w-0 flex-1 flex justify-center">
-          <span className="truncate max-w-[260px] rounded-[5px] bg-[#08090A]/80 px-3 py-1 text-[11px] text-[#8A8F98] tracking-[0.01em]">
-            {url}
-          </span>
+          {url ? (
+            href ? (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                title={`Abrir ${url} em nova aba`}
+                className="group/link inline-flex items-center gap-1.5 truncate max-w-[260px] rounded-[5px] bg-[#08090A]/80 px-3 py-1 text-[11px] text-[#8A8F98] hover:text-[#F4F4F5] hover:bg-[#181A1E] border border-transparent hover:border-white/10 tracking-[0.01em] transition-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+              >
+                <span className="truncate group-hover/link:underline">{url}</span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  className="w-2.5 h-2.5 opacity-60 group-hover/link:opacity-100 shrink-0 transition-opacity"
+                  aria-hidden="true"
+                >
+                  <path d="M2.5 9.5L9.5 2.5" />
+                  <path d="M4 2.5H9.5V8" />
+                </svg>
+              </a>
+            ) : (
+              <span className="truncate max-w-[260px] rounded-[5px] bg-[#08090A]/80 px-3 py-1 text-[11px] text-[#8A8F98] tracking-[0.01em]">
+                {url}
+              </span>
+            )
+          ) : (
+            <div className="w-16 h-1.5 rounded-full bg-white/[0.04]" />
+          )}
         </div>
 
         <button
@@ -149,7 +185,7 @@ export function SmartphoneMockup({
 
 interface DocumentFrameProps {
   title: string;
-  sender: string;
+  sender?: string;
   label: string;
   onExpand: () => void;
   children: ReactNode;
@@ -168,13 +204,15 @@ export function DocumentFrame({
     <div
       className={`group/doc relative overflow-hidden rounded-[12px] bg-[#0F1012] ring-1 ring-white/[0.09] ${className}`}
     >
-      {/* Cabecalho estilo e-mail corporativo limpo */}
+      {/* Cabecalho estilo documento limpo */}
       <div className="flex items-center justify-between gap-3 px-4 py-3 bg-[#121316] border-b border-white/[0.06]">
         <div className="min-w-0 flex flex-col">
           <span className="truncate text-xs font-medium text-[#F4F4F5]">
             {title}
           </span>
-          <span className="truncate text-[11px] text-[#8A8F98]">{sender}</span>
+          {sender ? (
+            <span className="truncate text-[11px] text-[#8A8F98]">{sender}</span>
+          ) : null}
         </div>
 
         <button
